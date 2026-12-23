@@ -54,14 +54,14 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, LD1_TO_CHANGE_BACK_Pin|VO8_EN_M_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(VO8_EN_M_GPIO_Port, VO8_EN_M_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOD, OUTPUT_OK_MC_Pin|TEMP_OK_MC_Pin|INT_LED1_Pin|INT_LED2_Pin
                           |INT_LED3_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, V05_EN_M_Pin|VO6_EN_M_Pin|VO7_EN_M_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, VO5_EN_M_Pin|VO6_EN_M_Pin|VO7_EN_M_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, VO1_EN_M_Pin|VO2_EN_M_Pin|VO3_EN_M_Pin|VO4_EN_M_Pin, GPIO_PIN_RESET);
@@ -80,20 +80,20 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Alternate = GPIO_AF1_TIM2;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : LD1_TO_CHANGE_BACK_Pin VO8_EN_M_Pin */
-  GPIO_InitStruct.Pin = LD1_TO_CHANGE_BACK_Pin|VO8_EN_M_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : ADDR1_mc_Pin ADDR2_mc_Pin V1_FAIL_Pin V2_FAIL_Pin
-                           V3_FAIL_Pin V4_FAIL_Pin */
-  GPIO_InitStruct.Pin = ADDR1_mc_Pin|ADDR2_mc_Pin|V1_FAIL_Pin|V2_FAIL_Pin
-                          |V3_FAIL_Pin|V4_FAIL_Pin;
+  /*Configure GPIO pins : ADDR0_mc_Pin ADDR1_mc_Pin ADDR2_mc_Pin V1_FAIL_Pin
+                           V2_FAIL_Pin V3_FAIL_Pin V4_FAIL_Pin */
+  GPIO_InitStruct.Pin = ADDR0_mc_Pin|ADDR1_mc_Pin|ADDR2_mc_Pin|V1_FAIL_Pin
+                          |V2_FAIL_Pin|V3_FAIL_Pin|V4_FAIL_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : VO8_EN_M_Pin */
+  GPIO_InitStruct.Pin = VO8_EN_M_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(VO8_EN_M_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : OUTPUT_OK_MC_Pin TEMP_OK_MC_Pin INT_LED1_Pin INT_LED2_Pin
                            INT_LED3_Pin */
@@ -110,8 +110,8 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(INT_LED4_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : V05_EN_M_Pin VO6_EN_M_Pin VO7_EN_M_Pin */
-  GPIO_InitStruct.Pin = V05_EN_M_Pin|VO6_EN_M_Pin|VO7_EN_M_Pin;
+  /*Configure GPIO pins : VO5_EN_M_Pin VO6_EN_M_Pin VO7_EN_M_Pin */
+  GPIO_InitStruct.Pin = VO5_EN_M_Pin|VO6_EN_M_Pin|VO7_EN_M_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

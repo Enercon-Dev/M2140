@@ -22,6 +22,7 @@
 #include "stm32h7xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -55,6 +56,8 @@
 /* USER CODE END 0 */
 
 /* External variables --------------------------------------------------------*/
+extern TIM_HandleTypeDef htim7;
+extern DMA_HandleTypeDef hdma_usart1_tx;
 extern UART_HandleTypeDef huart1;
 extern TIM_HandleTypeDef htim6;
 
@@ -161,11 +164,87 @@ void DebugMon_Handler(void)
 /******************************************************************************/
 
 /**
+  * @brief This function handles DMA1 stream1 global interrupt.
+  */
+void DMA1_Stream1_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA1_Stream1_IRQn 0 */
+
+  /* USER CODE END DMA1_Stream1_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_usart1_tx);
+  /* USER CODE BEGIN DMA1_Stream1_IRQn 1 */
+
+  /* USER CODE END DMA1_Stream1_IRQn 1 */
+}
+
+/**
   * @brief This function handles USART1 global interrupt.
   */
 void USART1_IRQHandler(void)
 {
   /* USER CODE BEGIN USART1_IRQn 0 */
+//	uint32_t isrflags   = READ_REG(huart1.Instance->ISR);
+//		  uint32_t cr1its     = READ_REG(huart1.Instance->CR1);
+//		  uint32_t cr3its     = READ_REG(huart1.Instance->CR3);
+//
+//		  uint32_t errorflags;
+//
+//		  /* If no error occurs */
+//		  errorflags = (isrflags & (uint32_t)(USART_ISR_PE | USART_ISR_FE | USART_ISR_ORE | USART_ISR_NE | USART_ISR_RTOF));
+//		  if (errorflags == 0U)
+//		  {
+//		    /* UART in mode Receiver ---------------------------------------------------*/
+//		    if (((isrflags & USART_ISR_RXNE_RXFNE) != 0U)
+//		        && (((cr1its & USART_CR1_RXNEIE_RXFNEIE) != 0U)
+//		            || ((cr3its & USART_CR3_RXFTIE) != 0U)))
+//		    {
+//		      UartDataRcv_cbk();
+//		      return;
+//		    }
+//		  }
+//
+//		  /* If some errors occur */
+//		  if ((errorflags != 0U)
+//		      && ((((cr3its & (USART_CR3_RXFTIE | USART_CR3_EIE)) != 0U)
+//		           || ((cr1its & (USART_CR1_RXNEIE_RXFNEIE | USART_CR1_PEIE | USART_CR1_RTOIE)) != 0U))))
+//		  {
+//		    /* UART parity error interrupt occurred -------------------------------------*/
+//		    if (((isrflags & USART_ISR_PE) != 0U) && ((cr1its & USART_CR1_PEIE) != 0U))
+//		    {
+//		      __HAL_UART_CLEAR_FLAG(&huart1, UART_CLEAR_PEF);
+//		    }
+//
+//		    /* UART frame error interrupt occurred --------------------------------------*/
+//		    if (((isrflags & USART_ISR_FE) != 0U) && ((cr3its & USART_CR3_EIE) != 0U))
+//		    {
+//		      __HAL_UART_CLEAR_FLAG(&huart1, UART_CLEAR_FEF);
+//		    }
+//
+//		    /* UART noise error interrupt occurred --------------------------------------*/
+//		    if (((isrflags & USART_ISR_NE) != 0U) && ((cr3its & USART_CR3_EIE) != 0U))
+//		    {
+//		      __HAL_UART_CLEAR_FLAG(&huart1, UART_CLEAR_NEF);
+//
+//		    }
+//
+//		    /* UART Over-Run interrupt occurred -----------------------------------------*/
+//		    if (((isrflags & USART_ISR_ORE) != 0U)
+//		        && (((cr1its & USART_CR1_RXNEIE_RXFNEIE) != 0U) ||
+//		            ((cr3its & (USART_CR3_RXFTIE | USART_CR3_EIE)) != 0U)))
+//		    {
+//		      __HAL_UART_CLEAR_FLAG(&huart1, UART_CLEAR_OREF);
+//
+//		    }
+//
+//		    /* UART Receiver Timeout interrupt occurred ---------------------------------*/
+//		    if (((isrflags & USART_ISR_RTOF) != 0U) && ((cr1its & USART_CR1_RTOIE) != 0U))
+//		    {
+//		      __HAL_UART_CLEAR_FLAG(&huart1, UART_CLEAR_RTOF);
+//
+//		    }
+//		  }
+//		return;
+
 
   /* USER CODE END USART1_IRQn 0 */
   HAL_UART_IRQHandler(&huart1);
@@ -186,6 +265,20 @@ void TIM6_DAC_IRQHandler(void)
   /* USER CODE BEGIN TIM6_DAC_IRQn 1 */
 
   /* USER CODE END TIM6_DAC_IRQn 1 */
+}
+
+/**
+  * @brief This function handles TIM7 global interrupt.
+  */
+void TIM7_IRQHandler(void)
+{
+  /* USER CODE BEGIN TIM7_IRQn 0 */
+
+  /* USER CODE END TIM7_IRQn 0 */
+  HAL_TIM_IRQHandler(&htim7);
+  /* USER CODE BEGIN TIM7_IRQn 1 */
+
+  /* USER CODE END TIM7_IRQn 1 */
 }
 
 /* USER CODE BEGIN 1 */

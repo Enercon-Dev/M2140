@@ -41,6 +41,9 @@ extern ADC_HandleTypeDef hadc1;
 void MX_ADC1_Init(void);
 
 /* USER CODE BEGIN Prototypes */
+void Read_All_ADC();
+
+
 
 /* USER CODE END Prototypes */
 

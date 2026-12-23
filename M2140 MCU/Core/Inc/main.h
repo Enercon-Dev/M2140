@@ -67,8 +67,8 @@ void Error_Handler(void);
 #define BO3_TEMP_GPIO_Port GPIOA
 #define B01_TEMP_Pin GPIO_PIN_4
 #define B01_TEMP_GPIO_Port GPIOC
-#define LD1_TO_CHANGE_BACK_Pin GPIO_PIN_0
-#define LD1_TO_CHANGE_BACK_GPIO_Port GPIOB
+#define ADDR0_mc_Pin GPIO_PIN_0
+#define ADDR0_mc_GPIO_Port GPIOB
 #define B02_TEMP_Pin GPIO_PIN_1
 #define B02_TEMP_GPIO_Port GPIOB
 #define ADDR1_mc_Pin GPIO_PIN_2
@@ -89,8 +89,8 @@ void Error_Handler(void);
 #define INT_LED3_GPIO_Port GPIOD
 #define INT_LED4_Pin GPIO_PIN_15
 #define INT_LED4_GPIO_Port GPIOD
-#define V05_EN_M_Pin GPIO_PIN_6
-#define V05_EN_M_GPIO_Port GPIOC
+#define VO5_EN_M_Pin GPIO_PIN_6
+#define VO5_EN_M_GPIO_Port GPIOC
 #define VO6_EN_M_Pin GPIO_PIN_8
 #define VO6_EN_M_GPIO_Port GPIOC
 #define VO7_EN_M_Pin GPIO_PIN_9

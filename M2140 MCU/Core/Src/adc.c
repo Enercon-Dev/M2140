@@ -21,7 +21,7 @@
 #include "adc.h"
 
 /* USER CODE BEGIN 0 */
-
+#include "app_threadx.h"
 /* USER CODE END 0 */
 
 ADC_HandleTypeDef hadc1;
@@ -303,5 +303,8 @@ void HAL_ADC_MspDeInit(ADC_HandleTypeDef* adcHandle)
 }
 
 /* USER CODE BEGIN 1 */
+void Read_All_ADC()
+{
 
+}
 /* USER CODE END 1 */

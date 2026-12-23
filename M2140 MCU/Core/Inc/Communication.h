@@ -12,7 +12,9 @@
 
 
 #define TX_COMM_STACK_SIZE 4096
+#define LVPS_CMD_FRAME_SIZE 3
 
+void UartDataRcv_cbk();
 UINT App_Communication_Init(VOID *memory_ptr);
 
 #endif /* INC_COMMUNICATION_H_ */

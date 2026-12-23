@@ -47,7 +47,7 @@ extern "C" {
 
 #define USE_STATIC_ALLOCATION                    1
 
-#define TX_APP_MEM_POOL_SIZE                     2048*4
+#define TX_APP_MEM_POOL_SIZE                     2048*8
 
 /* USER CODE BEGIN EC */
 

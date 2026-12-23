@@ -11,8 +11,7 @@
 #include "tx_api.h"
 
 
-#define TX_CTRL_STACK_SIZE 4096
+#define TX_CTRL_STACK_SIZE 2048
 
 UINT App_Control_Init(VOID *memory_ptr);
-
 #endif /* INC_CONTROL_H_ */

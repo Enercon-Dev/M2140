@@ -48,13 +48,13 @@ extern "C" {
 /* USER CODE END EC */
 
 /* Private defines -----------------------------------------------------------*/
-#define TX_APP_SINGLE_MSG_SIZE                  1
-#define TX_APP_MSG_QUEUE_NB_MSG                 1
-#define TX_APP_MSG_QUEUE_FULL_SIZE              TX_APP_SINGLE_MSG_SIZE * TX_APP_MSG_QUEUE_NB_MSG
-#define TX_APP_STACK_SIZE                       2048
+#define TX_APP_STACK_SIZE                       512
 #define TX_APP_THREAD_PRIO                      10
 /* USER CODE BEGIN PD */
-
+#define EVT_TICK_1MS   (1)
+#define EVT_ADC_DONE   (2)
+#define EVT_FAULT      (4)
+#define EVT_BTL_SHORT  (8)
 /* USER CODE END PD */
 
 /* Main thread defines -------------------------------------------------------*/
@@ -87,7 +87,9 @@ void tx_app_thread_entry(ULONG thread_input);
 /* USER CODE END EFP */
 
 /* USER CODE BEGIN 2 */
-
+extern TX_MUTEX state_mutex;
+extern TX_QUEUE             rx_frame_queue;
+extern TX_EVENT_FLAGS_GROUP Control_event_ptr;   // populated in phase 2
 /* USER CODE END 2 */
 
 #ifdef __cplusplus
